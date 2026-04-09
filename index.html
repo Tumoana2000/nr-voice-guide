@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Relic Voice & Tone Guide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f5f5f3;
+      --color-background-tertiary: #eeede9;
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #555551;
+      --color-text-tertiary: #999993;
+      --color-border-tertiary: rgba(0,0,0,0.12);
+      --color-border-secondary: rgba(0,0,0,0.22);
+      --color-border-primary: rgba(0,0,0,0.35);
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background-primary: #1c1c1a;
+        --color-background-secondary: #252523;
+        --color-background-tertiary: #2e2e2b;
+        --color-text-primary: #f0efe9;
+        --color-text-secondary: #a8a89f;
+        --color-text-tertiary: #666660;
+        --color-border-tertiary: rgba(255,255,255,0.1);
+        --color-border-secondary: rgba(255,255,255,0.18);
+        --color-border-primary: rgba(255,255,255,0.28);
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background-tertiary);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .nr-app {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--color-background-primary);
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      padding: 0 2rem 3rem;
+    }
+
+    .nr-header {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 0.5px solid var(--color-border-tertiary);
+      margin-bottom: 2rem;
+    }
+
+    .nr-logo {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .nr-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .nr-subtitle {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+
+    .nr-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .nr-tab {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 0.5px solid var(--color-border-secondary);
+      background: var(--color-background-primary);
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-sans);
+    }
+
+    .nr-tab:hover {
+      background: var(--color-background-secondary);
+      color: var(--color-text-primary);
+    }
+
+    .nr-tab.active {
+      background: var(--color-text-primary);
+      color: var(--color-background-primary);
+      border-color: var(--color-text-primary);
+    }
+
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .voice-block {
+      padding: 1.5rem;
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-lg);
+      margin-bottom: 1.5rem;
+    }
+
+    .voice-block p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+    }
+
+    .voice-block strong {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Bracket */
+    .bracket-svg { display: block; width: 100%; overflow: visible; }
+    .bracket-label-center {
+      text-anchor: middle;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      fill: var(--color-text-tertiary);
+      font-family: var(--font-sans);
+    }
+    .cards-inner { padding: 10px 0; }
+
+    /* Overview cards */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ov-card {
+      padding: 1.25rem;
+      border-radius: var(--border-radius-lg);
+      border: 0.5px solid var(--color-border-tertiary);
+      cursor: pointer;
+      transition: border-color 0.15s;
+      background: var(--color-background-primary);
+    }
+
+    .ov-card:hover { border-color: var(--color-border-primary); }
+    .ov-num { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .ov-card-name { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .ov-card-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+    .ov-card-link { font-size: 12px; margin-top: 12px; font-weight: 500; }
+
+    .tag-tech { color: #534AB7; }
+    .tag-clear { color: #0F6E56; }
+    .tag-unfazed { color: #185FA5; }
+
+    /* Audience */
+    .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.5rem; }
+    .aud-card { padding: 1.25rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+    .aud-badge { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+    .aud-badge.primary { background: #EEEDFE; color: #3C3489; }
+    .aud-badge.secondary { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+    .aud-name { font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .aud-quote { font-size: 13px; color: var(--color-text-secondary); font-style: italic; margin-bottom: 12px; line-height: 1.5; }
+    .aud-roles { display: flex; flex-direction: column; gap: 4px; }
+    .aud-role { font-size: 12px; color: var(--color-text-tertiary); padding: 4px 0; border-top: 0.5px solid var(--color-border-tertiary); }
+
+    /* Tone pages */
+    .tone-hero { padding: 1.5rem; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); margin-bottom: 1.5rem; }
+    .tone-hero.tech { border-left: 3px solid #7F77DD; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+    .tone-hero.clear { border-left: 3px solid #1D9E75; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+    .tone-hero.unfazed { border-left: 3px solid #378ADD; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; }
+    .tone-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .tone-name { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+    .tone-desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+    .tone-meta { display: flex; gap: 2rem; margin-top: 1rem; padding-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); }
+    .tone-meta-item { font-size: 12px; }
+    .tone-meta-label { color: var(--color-text-tertiary); margin-bottom: 2px; }
+    .tone-meta-val { color: var(--color-text-primary); font-weight: 500; }
+
+    /* Examples */
+    .examples-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 1rem; }
+    .example-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .ex-card { padding: 1rem; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); font-size: 13px; line-height: 1.6; color: var(--color-text-primary); background: var(--color-background-primary); }
+    .ex-card.good { border-color: #1D9E75; background: #E1F5EE; color: #085041; }
+    .ex-card.bad { border-color: #E24B4A; background: #FCEBEB; color: #501313; }
+    .ex-card.why { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+    .ex-col-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .ex-col-label.good { color: #0F6E56; }
+    .ex-col-label.bad { color: #993C1D; }
+    .ex-col-label.why { color: var(--color-text-tertiary); }
+    .ex-label-bold { font-weight: 500; }
+
+    @media (max-width: 600px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .audience-grid { grid-template-columns: 1fr; }
+      .example-row { grid-template-columns: 1fr; }
+      .tone-meta { flex-direction: column; gap: 0.75rem; }
+      .nr-app { padding: 0 1rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nr-app">
+    <div class="nr-header">
+      <div class="nr-logo">New Relic Brand Playbook v1.0</div>
+      <div class="nr-title">Voice & Tone Guide</div>
+      <div class="nr-subtitle">Internal reference for writers and marketers</div>
+    </div>
+
+    <nav class="nr-nav">
+      <button class="nr-tab active" onclick="show('overview')">Overview</button>
+      <button class="nr-tab" onclick="show('audience')">Our audience</button>
+      <button class="nr-tab" onclick="show('tech')">Tech native</button>
+      <button class="nr-tab" onclick="show('clear')">Radically clear</button>
+      <button class="nr-tab" onclick="show('unfazed')">Totally unfazed</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <div id="overview" class="section visible">
+      <div class="voice-block">
+        <p><strong>Strong brands don't change their voice — they only change what they say.</strong> Our voice is that of an expert who catches your ear. Not because they're loud, but because they're spot on. Their knowledge is deep, born from experience.</p>
+      </div>
+
+      <p class="section-label">Three tones, one voice</p>
+
+      <svg class="bracket-svg" height="32" viewBox="0 0 800 32" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 8,28 C 8,28 8,8 32,8 L 384,8 C 400,8 400,28 400,28 C 400,28 400,8 416,8 L 768,8 C 792,8 792,28 792,28"
+          fill="none" stroke="var(--color-border-secondary)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="400" y="5" class="bracket-label-center">Three tones — mix to match the moment</text>
+      </svg>
+
+      <div class="cards-inner">
+        <div class="overview-grid">
+          <div class="ov-card" onclick="show('tech')">
+            <div class="ov-num tag-tech">01</div>
+            <div class="ov-card-name">Tech native</div>
+            <div class="ov-card-desc">Acknowledge shared pain. Speak the language engineers already know.</div>
+            <div class="ov-card-link tag-tech">Awareness stage →</div>
+          </div>
+          <div class="ov-card" onclick="show('clear')">
+            <div class="ov-num tag-clear">02</div>
+            <div class="ov-card-name">Radically clear</div>
+            <div class="ov-card-desc">Cut the fluff. Answer the question behind the question.</div>
+            <div class="ov-card-link tag-clear">Consideration stage →</div>
+          </div>
+          <div class="ov-card" onclick="show('unfazed')">
+            <div class="ov-num tag-unfazed">03</div>
+            <div class="ov-card-name">Totally unfazed</div>
+            <div class="ov-card-desc">Drop the cleverness. Let facts and performance metrics do the work.</div>
+            <div class="ov-card-link tag-unfazed">Decision stage →</div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="bracket-svg" height="32" viewBox="0 0 800 32" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 8,4 C 8,4 8,24 32,24 L 384,24 C 400,24 400,4 400,4 C 400,4 400,24 416,24 L 768,24 C 792,24 792,4 792,4"
+          fill="none" stroke="var(--color-border-secondary)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <div style="margin-top: 1.5rem;">
+        <div class="voice-block" style="border-left: 3px solid #7F77DD; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0; padding-left: 1.25rem;">
+          <p>Lean into one tone depending on the situation — but always find the right mix. These three tones are your keys.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE -->
+    <div id="audience" class="section">
+      <p class="section-label">Who we're writing for</p>
+      <div class="voice-block">
+        <p>Today's CTOs were yesterday's on-call engineers. They still speak the language, respect the craft, and remain allergic to marketing fluff. <strong>They won't change — and neither will our voice.</strong></p>
+      </div>
+      <div class="audience-grid">
+        <div class="aud-card">
+          <div class="aud-badge primary">Primary audience</div>
+          <div class="aud-name">Buyers</div>
+          <div class="aud-quote">"I connect technical capabilities to measurable outcomes"</div>
+          <div class="aud-roles">
+            <div class="aud-role">Engineering leaders</div>
+            <div class="aud-role">CTOs</div>
+          </div>
+        </div>
+        <div class="aud-card">
+          <div class="aud-badge secondary">Secondary audience</div>
+          <div class="aud-name">Builders</div>
+          <div class="aud-quote">"I emphasize technical results"</div>
+          <div class="aud-roles">
+            <div class="aud-role">Platform engineers</div>
+            <div class="aud-role">DevOps engineers</div>
+            <div class="aud-role">SREs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECH NATIVE -->
+    <div id="tech" class="section">
+      <div class="tone-hero tech">
+        <div class="tone-tag tag-tech">01 — Tone of voice</div>
+        <div class="tone-name">Tech native</div>
+        <div class="tone-desc">The sound of shared reality. To start the cycle of trust, simply acknowledge the shared pain, the daily toil, or the inside truth that engineers already know.</div>
+        <div class="tone-meta">
+          <div class="tone-meta-item"><div class="tone-meta-label">Funnel stage</div><div class="tone-meta-val">Awareness</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Objective</div><div class="tone-meta-val">Acknowledge the pain</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Audience</div><div class="tone-meta-val">Engineers & buyers</div></div>
+        </div>
+      </div>
+      <p class="examples-label">Writing examples</p>
+      <div class="example-row">
+        <div><div class="ex-col-label good">Write like this</div><div class="ex-card good">Context switching breaks flow. When you can click straight from a log line to a trace, you can finally close all those open tabs.</div></div>
+        <div><div class="ex-col-label bad">Not like this</div><div class="ex-card bad">Experience a unified single pane of glass for holistic observability.</div></div>
+        <div><div class="ex-col-label why">Why it works</div><div class="ex-card why"><span class="ex-label-bold">Keep it real.</span> Instead of fancy adjectives like "unified" and "holistic," use a detail engineers actually care about.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">Don't guess who broke the build. See the upstream dependency that failed in red, right on the service map.</div></div>
+        <div><div class="ex-card bad">Leverage complex dependency visualization to accelerate root-cause analysis.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">State the human truth.</span> Show you get what it's like to be an engineer facing problems as a team.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">The only thing worse than a 3 AM page is a 3 AM page for a false alarm.</div></div>
+        <div><div class="ex-card bad">Reduce alert fatigue and optimize incident management workflows with intelligent noise reduction.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">Don't be uncaring.</span> "Alert fatigue" is a clinical term; waking up at 3 AM is a physical reality.</div></div>
+      </div>
+    </div>
+
+    <!-- RADICALLY CLEAR -->
+    <div id="clear" class="section">
+      <div class="tone-hero clear">
+        <div class="tone-tag tag-clear">02 — Tone of voice</div>
+        <div class="tone-name">Radically clear</div>
+        <div class="tone-desc">The mode of utility. Cut the fluff and answer the question behind the question. Get to the point — their time is the most expensive resource they have.</div>
+        <div class="tone-meta">
+          <div class="tone-meta-item"><div class="tone-meta-label">Funnel stage</div><div class="tone-meta-val">Consideration</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Objective</div><div class="tone-meta-val">Answer the question</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Audience</div><div class="tone-meta-val">Engineers & buyers</div></div>
+        </div>
+      </div>
+      <p class="examples-label">Writing examples</p>
+      <div class="example-row">
+        <div><div class="ex-col-label good">Write like this</div><div class="ex-card good">Trace the request from the initial browser interaction to the final database query, all in one view.</div></div>
+        <div><div class="ex-col-label bad">Not like this</div><div class="ex-card bad">Our unified platform aggregates all your essential data, leveraging cutting-edge AI-ops functionality to unlock powerful, predictive visibility.</div></div>
+        <div><div class="ex-col-label why">Why it works</div><div class="ex-card why"><span class="ex-label-bold">Focus on the action.</span> Highlight a single, concrete user goal instead of forcing the reader to decode a complex list of features.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">English is literally becoming a programming language.</div></div>
+        <div><div class="ex-card bad">Leverage gen AI to democratize code synthesis, enabling a paradigm shift where natural language queries drive automated operational workflows.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">Don't hide behind jargon.</span> Explain a complex trend simply.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">Trace every AI response from the user prompt to the model.</div></div>
+        <div><div class="ex-card bad">New Relic AI is a compound AI system that combines causal, predictive, deterministic, probabilistic, agentic AI and best-in-class technologies.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">Unbundle the complexity.</span> Isolate the one thing that solves the problem.</div></div>
+      </div>
+    </div>
+
+    <!-- TOTALLY UNFAZED -->
+    <div id="unfazed" class="section">
+      <div class="tone-hero unfazed">
+        <div class="tone-tag tag-unfazed">03 — Tone of voice</div>
+        <div class="tone-name">Totally unfazed</div>
+        <div class="tone-desc">The stance of certainty. When the contract is on the table, drop the cleverness and lean on the calm authority of facts. Use performance metrics and security standards to overwrite doubt and make the "yes" automatic.</div>
+        <div class="tone-meta">
+          <div class="tone-meta-item"><div class="tone-meta-label">Funnel stage</div><div class="tone-meta-val">Decision</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Objective</div><div class="tone-meta-val">State the facts</div></div>
+          <div class="tone-meta-item"><div class="tone-meta-label">Audience</div><div class="tone-meta-val">Buyers primarily</div></div>
+        </div>
+      </div>
+      <p class="examples-label">Writing examples</p>
+      <div class="example-row">
+        <div><div class="ex-col-label good">Write like this</div><div class="ex-card good">Code that compiles and runs isn't necessarily code that performs well in production.</div></div>
+        <div><div class="ex-col-label bad">Not like this</div><div class="ex-card bad">Ensure flawless, error-free deployments every time with our seamless code optimization engine.</div></div>
+        <div><div class="ex-col-label why">Why it works</div><div class="ex-card why"><span class="ex-label-bold">Sound experienced.</span> "Flawless" results are what beginners believe in.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">The append-only datastore protects the integrity of both metric timeseries and high-cardinality events.</div></div>
+        <div><div class="ex-card bad">Our robust, next-generation data engine synergizes your metrics and events to unlock powerful, unified visibility.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">Show the blueprint.</span> Engineers trust specific implementation details more than vague promises of quality.</div></div>
+      </div>
+      <div class="example-row">
+        <div><div class="ex-card good">Seeing a lot of alerts? That can be overwhelming. Here's how to group them by root cause so you can silence the noise.</div></div>
+        <div><div class="ex-card bad">Leverage proactive intelligence to synergize your incident response and eradicate the friction of alert fatigue.</div></div>
+        <div><div class="ex-card why"><span class="ex-label-bold">Calm in a crisis.</span> Buzzwords like "synergize" are obstacles when an engineer is stressed.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      document.querySelectorAll('.nr-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('visible');
+      const map = { overview: 0, audience: 1, tech: 2, clear: 3, unfazed: 4 };
+      document.querySelectorAll('.nr-tab')[map[id]].classList.add('active');
+    }
+  </script>
+</body>
+</html>
